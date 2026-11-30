@@ -1,0 +1,154 @@
+<title>はじめてのGrok 10コマ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* Layout: 漫画の見開き。白い紙に墨のコマ枠、2列で読み進め、スマホでは1列 */
+:root{
+  --paper:#fbfaf6; --ink:#16161a; --tone:#c9c9cf; --accent:#e8402a; --sky:#2f6fd6; --note:#fff3b0;
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:500;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cover{border:4px solid var(--ink);padding:28px 24px;position:relative;overflow:hidden;
+  background:radial-gradient(var(--tone) 1.2px,transparent 1.3px) 0 0/9px 9px,var(--paper)}
+.cover h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,6vw,3.6rem);line-height:1.15;margin:0;text-wrap:balance}
+.cover h1 em{font-style:normal;color:var(--accent)}
+.cover p{margin:12px 0 0;max-width:34em;background:var(--paper);display:inline-block;padding:4px 10px;border:2px solid var(--ink)}
+.cast{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+.cast div{display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--ink);padding:6px 12px 6px 6px;font-weight:700}
+.cast svg{width:54px;height:54px}
+.sfx{position:absolute;right:18px;top:10px;font-family:var(--display);font-size:clamp(2.4rem,8vw,5rem);color:var(--accent);transform:rotate(8deg);-webkit-text-stroke:2px var(--ink);opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.koma{border:4px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;min-width:0}
+.koma.wide{grid-column:1/-1}
+.head{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--ink);padding:8px 12px;background:var(--ink);color:var(--paper)}
+.num{font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--accent);background:var(--paper);padding:4px 8px;font-variant-numeric:tabular-nums}
+.head h2{margin:0;font-size:1.08rem;font-weight:900;letter-spacing:.02em}
+.scene{display:flex;gap:10px;align-items:flex-end;padding:14px 12px 4px;
+  background:radial-gradient(var(--tone) 1px,transparent 1.1px) 0 0/8px 8px}
+.scene.flip{flex-direction:row-reverse}
+.scene svg.chr{flex:0 0 78px;width:78px;height:96px}
+.bubble{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:10px 14px;font-weight:700;min-width:0;margin-bottom:28px}
+.bubble::after{content:"";position:absolute;bottom:-14px;left:22px;width:20px;height:20px;background:var(--paper);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewX(30deg) rotate(45deg)}
+.flip .bubble::after{left:auto;right:22px;transform:skewX(-30deg) rotate(45deg)}
+.bubble.shout{border-radius:6px;background:var(--note)}
+.bubble.shout::after{background:var(--note)}
+.body{padding:10px 14px 14px;display:grid;gap:10px}
+.ipad{border:3px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff;font-size:.93rem}
+.ipad b.tap{display:inline-block;background:var(--sky);color:#fff;border-radius:999px;padding:0 10px;margin:0 2px;font-weight:700}
+.ipad ol{margin:4px 0 0;padding-left:1.3em}
+.tip{font-size:.88rem;border-left:5px solid var(--accent);padding:4px 10px;background:var(--note)}
+.prompt{font-size:.9rem;background:#fff;border:2px dashed var(--ink);padding:10px 12px;white-space:pre-wrap}
+.copy{justify-self:start;font-family:var(--body);font-weight:700;border:2px solid var(--ink);background:var(--accent);color:#fff;padding:4px 14px;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.check{margin-top:22px;border:4px double var(--ink);padding:16px 18px}
+.check h2{font-family:var(--display);font-weight:400;margin:0 0 8px;font-size:1.5rem}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--accent)}
+.foot{font-size:.8rem;margin-top:14px;opacity:.75}
+@media (max-width:680px){.grid{grid-template-columns:minmax(0,1fr)}.scene svg.chr{flex-basis:62px;width:62px;height:78px}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 社長 -->
+    <symbol id="boss" viewBox="0 0 80 100">
+      <path d="M14 100 Q16 70 40 68 Q64 70 66 100Z" fill="#16161a"/>
+      <path d="M34 70 L40 92 L46 70Z" fill="#e8402a"/>
+      <path d="M36 68 L40 74 L44 68Z" fill="#fff"/>
+      <ellipse cx="40" cy="40" rx="22" ry="25" fill="#ffe2c8" stroke="#16161a" stroke-width="3"/>
+      <path d="M18 34 Q20 12 40 13 Q62 12 62 34 Q56 22 40 24 Q26 22 18 34Z" fill="#16161a"/>
+      <circle cx="31" cy="42" r="6" fill="none" stroke="#16161a" stroke-width="2.5"/>
+      <circle cx="49" cy="42" r="6" fill="none" stroke="#16161a" stroke-width="2.5"/>
+      <path d="M37 42 H43" stroke="#16161a" stroke-width="2.5"/>
+      <circle cx="31" cy="42" r="2" fill="#16161a"/><circle cx="49" cy="42" r="2" fill="#16161a"/>
+      <path d="M32 54 Q40 60 48 54" fill="none" stroke="#16161a" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- 社長・びっくり -->
+    <symbol id="boss2" viewBox="0 0 80 100">
+      <use href="#boss"/>
+      <ellipse cx="40" cy="56" rx="5" ry="6" fill="#16161a"/>
+      <path d="M8 18 L16 24 M6 30 L15 30 M72 18 L64 24 M74 30 L65 30" stroke="#e8402a" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- 案内役ロボ「ナビ太」 -->
+    <symbol id="navi" viewBox="0 0 80 100">
+      <path d="M40 6 V16" stroke="#16161a" stroke-width="3"/><circle cx="40" cy="6" r="4" fill="#e8402a" stroke="#16161a" stroke-width="2"/>
+      <rect x="14" y="16" width="52" height="44" rx="14" fill="#fff" stroke="#16161a" stroke-width="3"/>
+      <rect x="21" y="25" width="38" height="24" rx="8" fill="#16161a"/>
+      <path d="M28 38 Q32 32 36 38 M44 38 Q48 32 52 38" stroke="#7fe0ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="22" y="64" width="36" height="30" rx="10" fill="#2f6fd6" stroke="#16161a" stroke-width="3"/>
+      <circle cx="40" cy="79" r="5" fill="#fff" stroke="#16161a" stroke-width="2"/>
+      <path d="M22 72 L8 62 M58 72 L72 60" stroke="#16161a" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="cover">
+    <div class="sfx" aria-hidden="true">ポチッ！</div>
+    <h1>10コマでわかる<br><em>Grok</em>はじめの一歩</h1>
+    <p>iPad mini で登録して、会社の組織体制を見直す相談相手にするまでを、マンガで順番に覚えます。</p>
+    <div class="cast">
+      <div><svg viewBox="0 0 80 100"><use href="#boss"/></svg>社長（あなた）</div>
+      <div><svg viewBox="0 0 80 100"><use href="#navi"/></svg>ナビ太（案内役）</div>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="check" aria-labelledby="ck">
+    <h2 id="ck">できたかチェック</h2>
+    <div id="checks"></div>
+    <p class="foot">ボタンやメニューの名前は、アプリの版によって変わることがあります。料金は2026年半ば時点の目安です。最新の内容は App Store と grok.com で確認してください。</p>
+  </section>
+</div>
+
+<script>
+const S = [
+ {t:"公式アプリを入れる", c:"boss2", say:"アイコンが似たアプリがたくさんあるぞ…どれだ？", n:"「提供元：xAI」と書いてあるのが本物です！",
+  ipad:`<b class="tap">App Store</b> →「Grok」と検索 → 提供元が <b>xAI</b> か確認 → <b class="tap">入手</b><br>※ iPadOS 17 以上が必要`},
+ {t:"アカウントを作る", c:"boss", say:"個人のXアカウントでログインしていい？", n:"会社で使うなら、会社用のメールで作ると後で分けやすいです。",
+  ipad:`アプリを開く → <b class="tap">サインアップ</b> → 会社用メール（または Apple でサインイン）→ 届いたコードを入力`, tip:"パスワードは社内の管理表ではなく、パスワード管理アプリに保存しましょう。"},
+ {t:"プランを選ぶ", c:"boss", say:"無料と有料、どれにすればいい？", n:"最初は無料で触って、本格的に使うなら有料へ。社内で共有するなら法人版です。",
+  ipad:`<ol><li><b>無料</b>：まず操作に慣れる</li><li><b>SuperGrok（個人）</b>：社長1人でしっかり使う</li><li><b>Grok Business</b>：幹部と共有・実データを扱う（約25ドル/人・月 年払い）</li></ol>`},
+ {t:"学習に使わせない設定", c:"boss2", say:"会社の話が勝手に学習されたら困るぞ！", n:"設定でオフにできます。いちばん最初にやりましょう！", shout:true,
+  ipad:`左上の <b class="tap">メニュー</b> → <b class="tap">設定</b> → <b class="tap">Data Controls</b> → 「モデルの改善に使う」を <b>オフ</b>`, tip:"オフにしても会話が保存されなくなるわけではありません。消したい会話は個別に削除します。"},
+ {t:"Safari版もホーム画面に", c:"boss", say:"アプリだけじゃダメなの？", n:"一部の機能はWeb版のほうが使いやすいです。両方あると安心。アプリが固まったときの予備にもなります。",
+  ipad:`<b class="tap">Safari</b> で grok.com を開く → <b class="tap">共有</b>ボタン → <b class="tap">ホーム画面に追加</b>`},
+ {t:"「組織再編」プロジェクトを作る", c:"boss", say:"毎回、会社の説明をするのは面倒だなあ。", n:"Projects に目的とルールを書いておけば、毎回説明しなくて済みます！",
+  ipad:`<b class="tap">Projects</b> → <b class="tap">新規作成</b> → 名前「組織再編」→ 指示欄に次を貼る`,
+  prompt:"あなたは中小企業の組織設計アドバイザーです。\n目的：〇〇（例：承認を速くする）\nルール：個人名は使わず役職名とA・Bで呼ぶ。事実と仮定を分ける。足りない情報は質問する。人の評価や配置は提案しない。"},
+ {t:"会社の今を書き出す（名前は伏せる）", c:"boss2", say:"社員の名前と給料も入れたほうが正確？", n:"入れないでください！「営業部長A」のように伏せて、役割と困りごとだけ書きます。", shout:true,
+  ipad:`メモアプリやPencilで書き出す：<ol><li>部署と人数</li><li>各部署の主な仕事</li><li>誰が何を承認しているか</li><li>困っていること（遅い・重複・手戻り）</li></ol>→ 写真かファイルでプロジェクトに添付`},
+ {t:"3つの案を比べてもらう", c:"boss", say:"いよいよ本番だ。何て聞けばいい？", n:"この文をそのまま送ってみてください！", wide:true,
+  ipad:`プロジェクト内で <b class="tap">新しいチャット</b> → 下の文を貼って送信`,
+  prompt:"添付の現状をもとに、①いまの体制のまま改善する案 ②機能別の案 ③事業・顧客別の案 を比べてください。\n各案について、誰が決めるか・承認の流れ・部署間の引き継ぎ・移行の大変さ・リスク・試すときに測る数字を表にしてください。"},
+ {t:"深掘りと音声で壁打ち", c:"boss", say:"移動中にも考えたいんだが。", n:"マイクボタンで話しかけられます。短い質問で弱点を探しましょう。",
+  ipad:`気になる案に「この案で責任があいまいな所は？」「業務ごとに誰が決めて誰がやるか、表にして」と追加で聞く<br>移動中は <b class="tap">🎙 音声</b> で「この案の一番の弱点は？」`, tip:"人事会議の録音や個人の評価は入れないでください。"},
+ {t:"決めるのは人。小さく試す", c:"boss", say:"よし、Grokの一押し案で決定だ！", n:"決めるのは社長と幹部です。まず1つの業務で1〜2か月試して、数字で確かめましょう。", wide:true,
+  ipad:`<ol><li>幹部・現場の責任者と案を見比べて、人が決める</li><li>1つの業務（例：見積の承認）だけ新しいやり方で試す</li><li>試す前と後で「かかった日数」「やり直しの件数」を比べる</li><li>決まった組織図と権限表は <b>社内の共有フォルダ</b> に保存（Grokの中に置きっぱなしにしない）</li></ol>`}
+];
+const g=document.getElementById('grid');
+S.forEach((s,i)=>{
+  const flip=i%2===1;
+  const el=document.createElement('article');
+  el.className='koma'+(s.wide?' wide':'');
+  el.innerHTML=`<div class="head"><span class="num">${String(i+1).padStart(2,'0')}</span><h2>${s.t}</h2></div>
+  <div class="scene"><svg class="chr" viewBox="0 0 80 100" role="img" aria-label="社長"><use href="#${s.c}"/></svg><div class="bubble">${s.say}</div></div>
+  <div class="scene flip"><svg class="chr" viewBox="0 0 80 100" role="img" aria-label="ナビ太"><use href="#navi"/></svg><div class="bubble${s.shout?' shout':''}">${s.n}</div></div>
+  <div class="body"><div class="ipad">${s.ipad}</div>${s.prompt?`<div class="prompt">${s.prompt}</div><button class="copy" type="button">この文をコピー</button>`:''}${s.tip?`<div class="tip">${s.tip}</div>`:''}</div>`;
+  g.appendChild(el);
+});
+g.addEventListener('click',e=>{
+  const b=e.target.closest('.copy'); if(!b) return;
+  const p=b.previousElementSibling;
+  navigator.clipboard.writeText(p.textContent).then(()=>{b.textContent='コピーしました'},()=>{
+    const r=document.createRange();r.selectNodeContents(p);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='選択しました。長押しでコピー';});
+});
+const C=["公式アプリ（提供元 xAI）を入れた","会社用のアカウントを作った","学習に使わせない設定をオフにした","Safari版をホーム画面に追加した","Projects に「組織再編」を作った","名前を伏せて現状を書き出した","3案の比較を頼んだ","1つの業務で試す計画を立てた"];
+const ck=document.getElementById('checks');let saved={};try{saved=JSON.parse(localStorage.getItem('gk')||'{}')}catch(e){}
+C.forEach((c,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" id="c${i}" ${saved[i]?'checked':''}><span>${c}</span>`;ck.appendChild(l);});
+ck.addEventListener('change',e=>{saved[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem('gk',JSON.stringify(saved))}catch(err){}});
+</script>
