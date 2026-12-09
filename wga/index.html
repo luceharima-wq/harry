@@ -113,6 +113,85 @@ tr:last-child td{border-bottom:none}
 .slogan span{color:#7fd497}
 
 .ft{display:flex;justify-content:space-between;font-size:6.6pt;color:var(--sub);border-top:1px solid var(--line);padding-top:1.4mm}
+.page{page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.page>*{flex-shrink:0}
+/* sub header (p2,p3) */
+.hd2{display:flex;align-items:center;gap:4mm;background:var(--ink);color:#fff;border-radius:3.5mm;padding:3mm 5mm;position:relative;overflow:hidden}
+.hd2::after{content:"";position:absolute;right:-14mm;top:-20mm;width:55mm;height:55mm;border-radius:50%;background:radial-gradient(circle,rgba(30,152,63,.55),rgba(30,152,63,0) 70%)}
+.hd2 .logo img{height:11mm}
+.hd2 h2{font-size:16pt;font-weight:900;line-height:1.25}
+.hd2 h2 em{font-style:normal;color:#ffd66b}
+.hd2 .lead{font-size:7.8pt}
+.hd2 .pg{margin-left:auto;position:relative;z-index:1;font-size:7pt;color:#9fd8ae;font-weight:700;letter-spacing:.12em;text-align:right}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}
+.tc{border:1px solid var(--line);border-radius:3mm;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.tc .th{padding:1.8mm 2.6mm;color:#fff;display:flex;align-items:center;gap:1.8mm}
+.tc .th svg{width:5.4mm;height:5.4mm;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tc .th b{font-size:10pt;font-weight:900;display:block;line-height:1.2}
+.tc .th small{font-size:6.8pt;opacity:.9;display:block}
+.tc ul{list-style:none;padding:1.5mm 2.4mm 1.8mm;display:flex;flex-direction:column;gap:1mm}
+.tc li{font-size:7.3pt;line-height:1.4;padding-left:3.6mm;position:relative}
+.tc li::before{content:"";position:absolute;left:0;top:1.1mm;width:2.2mm;height:2.2mm;border:1.2px solid var(--sub);border-radius:.5mm}
+.tc li.cam::before{border-color:var(--c2);background:#fdeedd}
+.tc li b{font-weight:700}
+.t1c .th{background:#e0a21b} .t2c .th{background:var(--c1)} .t3c .th{background:#3b4a8f} .t4c .th{background:var(--c2)}
+.legend{display:flex;gap:4mm;font-size:6.8pt;color:var(--sub);margin-top:1.2mm}
+.legend i{display:inline-block;width:2.2mm;height:2.2mm;border:1.2px solid var(--sub);border-radius:.5mm;vertical-align:-.3mm;margin-right:1mm}
+.legend i.cam{border-color:var(--c2);background:#fdeedd}
+/* item cards */
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm}
+.it{border:1px solid var(--line);border-radius:3mm;padding:1.8mm 2.6mm;background:#fff;display:flex;flex-direction:column;gap:1mm}
+.it .h{display:flex;align-items:center;gap:1.8mm}
+.it .h .ic{width:7mm;height:7mm;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.it .h .ic svg{width:4.2mm;height:4.2mm;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.it .h b{font-size:9.6pt;font-weight:900}
+.it ul{padding-left:3.6mm;font-size:7.2pt;line-height:1.45}
+.it li::marker{color:var(--g)}
+.it .why{margin-top:auto;font-size:6.9pt;color:var(--sub);background:var(--gll);border-radius:1.4mm;padding:1mm 1.8mm}
+.it .why b{color:var(--g2)}
+.sample{white-space:pre-line;font-size:7.1pt;line-height:1.5;background:#f6f8f6;border:1px solid var(--line);border-left:2.2mm solid var(--g);border-radius:2mm;padding:2mm 3mm}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm}
+.tips div{border:1px solid var(--line);border-radius:2.4mm;padding:1.8mm 2.4mm;font-size:7.1pt;color:var(--sub);line-height:1.5;background:#fff}
+.tips b{display:block;color:var(--ink);font-size:8.6pt;font-weight:900;margin-bottom:.4mm}
+.new{display:inline-block;font-size:5.8pt;font-weight:900;color:#fff;background:#d80c0c;border-radius:.8mm;padding:0 1mm;margin-left:1mm;vertical-align:.3mm;letter-spacing:.04em}
+/* rules3 + pace */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:3mm}
+.r3{display:flex;flex-direction:column;gap:1.3mm}
+.pace{background:var(--ink);color:#fff;border-radius:3mm;padding:2.6mm 3.4mm}
+.pace .st{color:#fff}
+.pace p{font-size:7.4pt;color:#dfe8e0;line-height:1.5}
+.pace .eq{margin:1.6mm 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:2mm;padding:1.6mm 2.4mm;font-size:8.6pt;font-weight:700;text-align:center}
+.pace .eq b{color:#ffd66b}
+.pace table{font-size:7.2pt;color:#fff}
+.pace td{border-bottom:1px dashed rgba(255,255,255,.2)}
+.pace td:last-child{color:#ffd66b}
+/* form (p3) */
+.meta{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2mm}
+.fld{border:1px solid var(--line);border-radius:2mm;padding:1.2mm 2.4mm;font-size:7pt;color:var(--sub);height:9.5mm;display:flex;flex-direction:column}
+.fld b{color:var(--ink);font-size:7.2pt}
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:1.8mm}
+.ph{border:1.3px dashed #e0b07a;background:#fffaf3;border-radius:2mm;padding:1.4mm 2mm;font-size:7pt;display:flex;align-items:center;gap:1.6mm;font-weight:700}
+.ph .bx{width:3.4mm;height:3.4mm;border:1.3px solid var(--c2);border-radius:.6mm;flex:none;background:#fff}
+.ph small{display:block;font-weight:400;color:var(--sub);font-size:6.2pt}
+table.fm{border:none;font-size:7.2pt;border-collapse:separate;border-spacing:0;border-bottom:1px solid var(--line)}
+table.fm th:first-child{border-top-left-radius:1.6mm}table.fm th:last-child{border-top-right-radius:1.6mm}
+table.fm td:first-child{border-left:1px solid var(--line)}table.fm td:last-child{border-right:1px solid var(--line)!important}
+table.fm th{background:var(--ink);color:#fff;font-weight:700;padding:1mm 1.6mm;font-size:6.9pt;text-align:center;white-space:nowrap}
+table.fm td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0 1.6mm;height:7mm;text-align:left;font-weight:400}
+table.fm td:last-child{border-right:none}
+
+table.fm td.lb{font-weight:700;background:#f6f8f6;white-space:nowrap}
+table.fm td.tg{color:var(--sub);font-size:6.6pt;text-align:right;background:#fbfcfb;white-space:nowrap}
+table.fm tr.sum td{background:var(--gl);font-weight:900}
+table.fm td.u{text-align:right;color:#9aa59b;font-size:6.4pt}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm}
+.sh{font-size:8.4pt;font-weight:900;margin-bottom:1mm;display:flex;align-items:center;gap:1.4mm}
+.sh i{width:1.6mm;height:3.6mm;border-radius:.6mm;background:var(--g);display:inline-block}
+.memo{border:1px solid var(--line);border-radius:2mm;height:13mm;padding:1.2mm 2.4mm;font-size:7pt;color:var(--sub)}
+.chk{display:inline-flex;align-items:center;gap:.8mm;margin-right:2mm}
+.chk::before{content:"";width:2.6mm;height:2.6mm;border:1.1px solid var(--sub);border-radius:.5mm;display:inline-block}
 </style>
 </head>
 <body>
@@ -231,7 +310,7 @@ tr:last-child td{border-bottom:none}
         <div class="rule"><div class="no">1</div><div><b>捨てる前に、値段をつけよう。</b><p>「ゴミ」と決めるのは最後。どんなモノにも、必要としている誰かがいる。</p></div></div>
         <div class="rule"><div class="no">2</div><div><b>現場は宝探し。片付けは仕入れ。</b><p>お片付けの1件1件が、オークションとECの商品になる。目利きを磨こう。</p></div></div>
         <div class="rule"><div class="no">3</div><div><b>いちばん高く売れる場所へ回そう。</b><p>業者向けは会場、個人向けはヤフオク・メルカリ。迷ったら相談して決める。</p></div></div>
-        <div class="rule"><div class="no">4</div><div><b>数字は毎日見よう。</b><p>今日の出品数が、今月の利益になる。右の「毎日の目標」を全員で追いかける。</p></div></div>
+        <div class="rule"><div class="no">4</div><div><b>数字は毎日見よう。</b><p>今日の出品数が、今月の利益になる。右の「毎日の目標」を全員で追いかける。報告ルールは2ページ目。</p></div></div>
       </div>
     </div>
     <div class="daily">
@@ -248,6 +327,286 @@ tr:last-child td{border-bottom:none}
 
   <footer class="ft">
     <span>WGA TOKYO（WORLD GREATEST AUCTION）本部：東京都新宿区西新宿4-5-6 西新宿IKビル6F ／ 埼玉会場・大阪会場でも開催</span>
+    <span>社内資料・2026年12月版</span>
+  </footer>
+</div>
+<!-- ================= PAGE 2 : REPORT RULES ================= -->
+<div class="page">
+  <header class="hd2">
+    <div class="logo"><img src="logo.png" alt="WGA TOKYO"></div>
+    <div style="position:relative;z-index:1">
+      <div class="kicker">DAILY REPORT RULES</div>
+      <h2>毎日の報告ルール ― <em>数字と写真で、今日を残す。</em></h2>
+      <div class="lead">報告は「監視」ではなく「チームで目標530万円に届くための地図」。全員が同じ型で、毎日出します。</div>
+    </div>
+    <div class="pg">2 / 3</div>
+  </header>
+
+  <section>
+    <div class="st"><span class="n">WHEN</span>1日の報告タイムライン<small class="legend" style="margin:0 0 0 auto"><span><i class="cam"></i>写真を添付</span><span><i></i>文字・数字で報告</span><span>提出先：社内の日報グループ</span></small></div>
+    <div class="tl">
+      <div class="tc t1c">
+        <div class="th"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div><b>朝イチ</b><small>始業後15分以内</small></div></div>
+        <ul>
+          <li class="cam"><b>倉庫風景写真（スタート時）</b><br>いつもの定位置から撮影</li>
+          <li>今日の目標を宣言<br>ヤフオク○件・メルカリ○件</li>
+          <li>本日の出勤者・担当（シフト）</li>
+          <li>お片付け現場の予定（自社／他社）</li>
+        </ul>
+      </div>
+      <div class="tc t2c">
+        <div class="th"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg><div><b>日中</b><small>そのつど・すぐに</small></div></div>
+        <ul>
+          <li class="cam"><b>お片付け現場報告</b><br>到着・完了／経路（自社・他社）</li>
+          <li class="cam"><b>現場から流入した商品の写真</b></li>
+          <li class="cam"><b>1日の倉庫内写真</b>（作業中）</li>
+          <li class="cam"><b>経費の写真</b>（レシート・領収書）</li>
+          <li class="cam"><b>SNS告知の報告</b>（投稿のスクショ）</li>
+        </ul>
+      </div>
+      <div class="tc t3c">
+        <div class="th"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg><div><b>終業時</b><small>退勤前に必ず</small></div></div>
+        <ul>
+          <li class="cam"><b>倉庫風景写真（終了時）</b><br>朝と同じ位置・同じ角度</li>
+          <li><b>各売上・利益・経費</b><br>日計と累計をセットで</li>
+          <li>ヤフオク・メルカリ<br>出品点数・売れ報告</li>
+          <li>WGA各カテゴリ点数・進捗</li>
+          <li>明日の予定・ひとこと</li>
+        </ul>
+      </div>
+      <div class="tc t4c">
+        <div class="th"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>オークション前</b><small>開催に向けて（月1回）</small></div></div>
+        <ul>
+          <li><b>オークションに向けてのシフト</b><br>搬入・検品・撮影・当日運営</li>
+          <li>カテゴリ別点数と目標の差<br>（1,100〜1,200点に届くか）</li>
+          <li><b>残業申請</b><br>事前に・理由と予定時間を添えて</li>
+          <li>SNSでの開催告知の予定</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="st"><span class="n">WHAT</span>報告する項目と「なぜ報告するのか」<small><span class="new">追加</span> は今回あわせて追加した項目</small></div>
+    <div class="items">
+      <div class="it">
+        <div class="h"><div class="ic" style="background:var(--gold)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 9l3 4 3-4M12 13v5M9.5 14h5"/></svg></div><b>① お金の数字</b></div>
+        <ul>
+          <li>売上・利益・経費を事業別に（オークション／お片付け／ヤフオク／メルカリ）</li>
+          <li>日計と累計（月初からの合計）</li>
+          <li>月目標に対する達成率<span class="new">追加</span></li>
+        </ul>
+        <div class="why"><b>なぜ：</b>月530万円に届くペースかを毎日確認するため</div>
+      </div>
+      <div class="it">
+        <div class="h"><div class="ic" style="background:var(--c3)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><b>② EC（ヤフオク・メルカリ）</b></div>
+        <ul>
+          <li>出品点数（目標 ヤフオク20／メルカリ5）</li>
+          <li>売れ報告：売れた点数・金額・目立った品</li>
+          <li>未落札→再出品の数<span class="new">追加</span></li>
+          <li>発送済み／未発送の数<span class="new">追加</span></li>
+        </ul>
+        <div class="why"><b>なぜ：</b>EC は利益率50%。出品数がそのまま利益になる</div>
+      </div>
+      <div class="it">
+        <div class="h"><div class="ic" style="background:var(--c1)"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6zM11 7l-7 7 3 3 7-7M4 20h9"/></svg></div><b>③ WGAオークション準備</b></div>
+        <ul>
+          <li>カテゴリ別点数（生活雑貨／日用雑貨／アパレル・ブランド／家具・家電／古美術品／ホビー）</li>
+          <li>現在の進捗：累計点数÷1,100点</li>
+          <li>検品・撮影済みの点数<span class="new">追加</span></li>
+          <li>開催に向けてのシフト</li>
+        </ul>
+        <div class="why"><b>なぜ：</b>月1回の開催で全点数をそろえるため</div>
+      </div>
+      <div class="it">
+        <div class="h"><div class="ic" style="background:var(--c2)"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div><b>④ お片付け現場</b></div>
+        <ul>
+          <li>経路：自社／他社サポート（依頼元）</li>
+          <li>現場エリア・作業内容・人数・時間</li>
+          <li>利益（見込み→確定）</li>
+          <li>流入した商品の点数と写真</li>
+          <li>新しい問い合わせ・見積もり件数<span class="new">追加</span></li>
+        </ul>
+        <div class="why"><b>なぜ：</b>片付けは「仕入れ」。何が入ったかが次の売上になる</div>
+      </div>
+      <div class="it">
+        <div class="h"><div class="ic" style="background:#e0a21b"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><b>⑤ 写真</b></div>
+        <ul>
+          <li>倉庫風景：スタート時・終了時（定点）</li>
+          <li>1日の倉庫内（作業中のようす）</li>
+          <li>お片付け現場から流入した商品</li>
+          <li>経費のレシート・領収書</li>
+          <li>現場のビフォー・アフター<span class="new">追加</span></li>
+        </ul>
+        <div class="why"><b>なぜ：</b>片付き具合・在庫の量がひと目で比べられる</div>
+      </div>
+      <div class="it">
+        <div class="h"><div class="ic" style="background:#3b4a8f"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></div><b>⑥ 勤怠・発信・その他</b></div>
+        <ul>
+          <li>残業申請（事前／理由・予定時間）</li>
+          <li>SNS告知：媒体・内容・スクショ・反応</li>
+          <li>トラブル・破損・返品・クレーム<span class="new">追加</span></li>
+          <li>気づき・改善アイデアをひとこと<span class="new">追加</span></li>
+        </ul>
+        <div class="why"><b>なぜ：</b>悪いことほど早く共有すれば、小さく済む</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <div class="st"><span class="n">RULES</span>報告の3つのルール</div>
+      <div class="r3">
+        <div class="rule"><div class="no">1</div><div><b>写真は「同じ場所・同じ角度」で。</b><p>朝と夕方を並べれば、1日の成果がひと目でわかる。</p></div></div>
+        <div class="rule"><div class="no">2</div><div><b>数字は「日計」と「累計」をセットで。</b><p>今日の頑張りと、月の目標までの距離を同時に見る。</p></div></div>
+        <div class="rule"><div class="no">3</div><div><b>悪い報告ほど、早く。</b><p>未発送・破損・クレーム・目標未達は、気づいた時点ですぐに。</p></div></div>
+      </div>
+    </div>
+    <div class="pace">
+      <div class="st"><span class="n">PACE</span>目標ペースの見かた</div>
+      <p>EC は月22日稼働。累計の達成率と、何日目まで来たかを比べるだけ。</p>
+      <div class="eq">累計 ÷ 月目標 ≧ <b>稼働日数 ÷ 22</b> なら順調</div>
+      <table>
+        <tr><td>例）11日目（50%地点）のヤフオク売上</td><td>110万円以上で順調</td></tr>
+        <tr><td>例）11日目のヤフオク出品累計</td><td>220件以上で順調</td></tr>
+        <tr><td>例）11日目のメルカリ売上</td><td>50万円以上で順調</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="two" style="grid-template-columns:1.15fr 1fr">
+    <div>
+      <div class="st"><span class="n">SAMPLE</span>終業報告の例文（日報グループにそのまま貼る）</div>
+      <div class="sample">【終業報告】12/10（水）稼働8日目／22日　報告者：○○
+📷 朝イチ・終了後・倉庫内・流入品・経費 写真あり
+💰 売上 日計 ○○円／累計 ○○円　利益 日計 ○○円／累計 ○○円
+　 経費 日計 ○○円／累計 ○○円（達成率 ○％）
+🛒 ヤフオク 出品20件（累計160件）売れ18件 ○○円
+　 メルカリ 出品5件（累計40件）売れ3件 ○○円
+🔨 WGA 本日入荷 ○点／累計 ○点（1,100点中 ○％）
+🏠 お片付け 自社1件（○○区・2名4h）流入 ○点
+📣 SNS：Instagram で開催告知を投稿
+⏰ 残業：なし　⚠ トラブル：なし
+✏ 明日：自社現場1件・ヤフオク20件　ひとこと：○○</div>
+    </div>
+    <div>
+      <div class="st"><span class="n">PHOTO</span>写真の撮りかた 4つのコツ</div>
+      <div class="tips">
+        <div><b>定点を決める</b>倉庫の入口など撮る位置を床にテープで印。毎日同じ場所から横向きで1枚。</div>
+        <div><b>全体が見えるように</b>棚・床・通路まで入れる。片付き具合と在庫量が比べられる。</div>
+        <div><b>流入品は「全体＋目玉」</b>現場ごとに集合写真1枚＋高く売れそうな品をアップで。</div>
+        <div><b>経費は金額が読めるように</b>レシートを平らに置き、日付・金額・店名が写るように。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ft">
+    <span>WGA TOKYO（WORLD GREATEST AUCTION）</span>
+    <span>社内資料・2026年12月版</span>
+  </footer>
+</div>
+
+<!-- ================= PAGE 3 : DAILY SHEET ================= -->
+<div class="page">
+  <header class="hd2">
+    <div class="logo"><img src="logo.png" alt="WGA TOKYO"></div>
+    <div style="position:relative;z-index:1">
+      <div class="kicker">DAILY REPORT SHEET</div>
+      <h2>WGA 日報シート</h2>
+      <div class="lead">印刷して手書きでも、写真に撮って日報グループに送ってもOK。空欄はそのまま提出せず「0」か「なし」と書く。</div>
+    </div>
+    <div class="pg">3 / 3</div>
+  </header>
+
+  <div class="meta">
+    <div class="fld">日付<b>　　　　年　　月　　日（　）</b></div>
+    <div class="fld">報告者<b></b></div>
+    <div class="fld">稼働　　日目 ／ 22日<b></b></div>
+    <div class="fld">出勤者・人数<b></b></div>
+  </div>
+
+  <section>
+    <div class="sh"><i style="background:var(--c2)"></i>写真チェック（撮ったら✓）</div>
+    <div class="photos">
+      <div class="ph"><span class="bx"></span><div>朝イチ倉庫<small>スタート時・定点</small></div></div>
+      <div class="ph"><span class="bx"></span><div>終了後倉庫<small>終了時・定点</small></div></div>
+      <div class="ph"><span class="bx"></span><div>1日の倉庫内<small>作業中のようす</small></div></div>
+      <div class="ph"><span class="bx"></span><div>現場流入商品<small>お片付けから</small></div></div>
+      <div class="ph"><span class="bx"></span><div>経費<small>レシート・領収書</small></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><i></i>お金の数字（単位：円）</div>
+    <table class="fm">
+      <tr><th style="width:17%">事業</th><th>売上 日計</th><th>売上 累計</th><th>利益 日計</th><th>利益 累計</th><th>経費 日計</th><th>経費 累計</th><th style="width:15%">月目標（利益）</th><th style="width:8%">達成率</th></tr>
+      <tr><td class="lb">オークション</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tg">売上1,000万／利益220万</td><td class="u">%</td></tr>
+      <tr><td class="lb">お片付け</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tg">利益150万</td><td class="u">%</td></tr>
+      <tr><td class="lb">ヤフオク</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tg">売上220万／利益110万</td><td class="u">%</td></tr>
+      <tr><td class="lb">メルカリ</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tg">売上100万／利益50万</td><td class="u">%</td></tr>
+      <tr class="sum"><td class="lb" style="background:var(--gl)">合計</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tg" style="background:var(--gl)">利益530万</td><td class="u">%</td></tr>
+    </table>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <div class="sh"><i style="background:var(--c3)"></i>EC 出品・売れ報告</div>
+      <table class="fm">
+        <tr><th></th><th>出品 日計</th><th>出品 累計</th><th>売れ 点数</th><th>売れ 金額</th></tr>
+        <tr><td class="lb">ヤフオク<br><span style="font-weight:400;font-size:6.2pt;color:var(--sub)">目標 20件/日</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lb">メルカリ<br><span style="font-weight:400;font-size:6.2pt;color:var(--sub)">目標 5件/日</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lb">再出品／未発送</td><td colspan="2">再出品　　　件</td><td colspan="2">未発送　　　件</td></tr>
+      </table>
+      <div class="sh" style="margin-top:2mm"><i style="background:var(--c2)"></i>お片付け現場報告</div>
+      <table class="fm">
+        <tr><th>経路</th><th>現場エリア・内容</th><th>人数/時間</th><th>利益</th><th>流入点数</th></tr>
+        <tr><td style="white-space:nowrap"><span class="chk">自社</span><span class="chk">他社</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="white-space:nowrap"><span class="chk">自社</span><span class="chk">他社</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td colspan="5" style="font-size:6.8pt">今月累計：自社　　件／5件　・　他社サポート　　件／15件　・　新規問い合わせ　　件</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="sh"><i style="background:var(--c1)"></i>WGAオークション カテゴリ別点数・進捗</div>
+      <table class="fm">
+        <tr><th>カテゴリ</th><th>本日入荷</th><th>累計</th><th>検品・撮影済</th></tr>
+        <tr><td class="lb">01 生活雑貨</td><td></td><td></td><td></td></tr>
+        <tr><td class="lb">02 日用雑貨</td><td></td><td></td><td></td></tr>
+        <tr><td class="lb">03 アパレル／ブランド</td><td></td><td></td><td></td></tr>
+        <tr><td class="lb">04 家具・家電製品</td><td></td><td></td><td></td></tr>
+        <tr><td class="lb">05 古美術品</td><td></td><td></td><td></td></tr>
+        <tr><td class="lb">06 ホビー</td><td></td><td></td><td></td></tr>
+        <tr class="sum"><td class="lb" style="background:var(--gl)">合計（目標1,100〜1,200点）</td><td></td><td></td><td></td></tr>
+        <tr><td colspan="4" style="font-size:6.8pt">進捗：累計　　　　点 ÷ 1,100点 ＝ 　　　％　／　次回開催まで あと　　日</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <div class="sh"><i style="background:#3b4a8f"></i>シフト・残業申請</div>
+      <table class="fm">
+        <tr><th>オークションに向けてのシフト（担当・作業）</th></tr>
+        <tr><td style="height:14mm"></td></tr>
+        <tr><td>残業申請：<span class="chk">なし</span><span class="chk">あり</span>　予定　　：　　〜　　：　　理由</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="sh"><i style="background:#e0a21b"></i>SNS告知の報告</div>
+      <table class="fm">
+        <tr><th>媒体</th><th>投稿内容</th><th>反応</th></tr>
+        <tr><td style="white-space:nowrap"><span class="chk">IG</span><span class="chk">LINE</span><span class="chk">他</span></td><td></td><td></td></tr>
+        <tr><td style="white-space:nowrap"><span class="chk">IG</span><span class="chk">LINE</span><span class="chk">他</span></td><td></td><td></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid2" style="flex:1;min-height:0">
+    <div style="display:flex;flex-direction:column"><div class="sh"><i style="background:#d80c0c"></i>トラブル・破損・返品・クレーム</div><div class="memo" style="flex:1"></div></div>
+    <div style="display:flex;flex-direction:column"><div class="sh"><i></i>明日の予定・気づき・ひとこと</div><div class="memo" style="flex:1"></div></div>
+  </section>
+
+  <footer class="ft">
+    <span>WGA TOKYO（WORLD GREATEST AUCTION）／ 日報は終業時に日報グループへ</span>
     <span>社内資料・2026年12月版</span>
   </footer>
 </div>
