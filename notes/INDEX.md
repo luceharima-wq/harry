@@ -5,6 +5,7 @@ ChatGPT と Claude のどちらで話しても、ここを見れば続きから�
 
 | 日付 | 話題 | ファイル | 状態 |
 |---|---|---|---|
+| 2026-12-18 | RADO インテグラル ジュビリー（裏蓋 160.0381.3）の真贋（写真5枚） | [2026-12-18-rado-integral-authenticity.md](2026-12-18-rado-integral-authenticity.md) | 確認待ち |
 | 2026-12-17 | 品川駅徒歩15分圏でマンションを買うタイミングと場所（下げ相場はいつ効くか） | [2026-12-17-shinagawa-mansion.md](2026-12-17-shinagawa-mansion.md) | 検討中 |
 | 2026-12-17 | NIKE SB DUNK LOW STUSSY CHERRY（304292-671・26.5cm）の買取相場・販売相場（ヤフオク入札検討） | [2026-12-17-stussy-cherry-dunk.md](2026-12-17-stussy-cherry-dunk.md) | 検討中 |
 | 2026-12-13 | 鑑定ファイトクラブ公式HP：Grok（AI担当11人）に貼る指示文（サイト全体・スポンサー募集・更新運用）＋社長への15問の回答・完成版指示書（LINE送信ページ） | [2026-12-13-kantei-fightclub-hp.md](2026-12-13-kantei-fightclub-hp.md) | 確認待ち |
